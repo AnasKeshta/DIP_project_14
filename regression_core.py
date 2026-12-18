@@ -91,6 +91,8 @@ def reduce_noise(img, method="none"):
         return cv2.GaussianBlur(img, (3, 3), 0)
     if method == "mean":
         return cv2.blur(img, (3, 3))
+    if method == "bilateral":
+        return cv2.bilateralFilter(img, 5, 75, 75)
     return img
 
 
