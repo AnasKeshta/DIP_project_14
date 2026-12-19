@@ -91,6 +91,8 @@ def reduce_noise(img, method="none"):
         return cv2.GaussianBlur(img, (3, 3), 0)
     if method == "mean":
         return cv2.blur(img, (3, 3))
+    if method == "bilateral":
+        return cv2.bilateralFilter(img, 5, 75, 75)
     return img
 
 
@@ -127,6 +129,14 @@ def mse(a, b):
 def rmse(a, b):
     return float(np.sqrt(mse(a, b)))
 
+def psnr(a, b):
+    """Peak Signal-to-Noise Ratio in dB (higher is better)."""
+    val = mse(a, b)
+    if val == 0:
+        return float("inf")
+    return float(20 * np.log10(255.0 / np.sqrt(val)))
+
+
 
 def make_error_map(reference, predicted):
     """Absolute error per pixel, scaled to 0-255 (white = big error)."""
@@ -160,6 +170,7 @@ def run_pipeline(gray, noise_kind="gaussian", noise_level=25, denoise="none",
         "intercept": float(model.intercept_),
         "mse": mse(reference, predicted), "rmse": rmse(reference, predicted),
         "test_mse": test_mse, "test_rmse": float(np.sqrt(test_mse)),
+        "psnr": psnr(reference, predicted),
     }
 
 
