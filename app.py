@@ -1,5 +1,5 @@
 """
-Project 14 - Image Regression Using Linear Regression  (GUI only, no team part)
+Project 14 - Image Regression Using Linear Regression
 Run:  python app.py
 """
 import csv
@@ -13,7 +13,7 @@ from PIL import Image, ImageTk
 import regression_core as core
 
 NOISE_TYPES = ["gaussian", "salt_pepper", "none"]
-DENOISE_METHODS = ["none", "median", "gaussian", "mean", "bilateral"]
+DENOISE_METHODS = ["none", "median", "gaussian", "mean", "bilateral"] # core filters
 PATCH_SIZES = ["3", "5", "7"]
 
 
