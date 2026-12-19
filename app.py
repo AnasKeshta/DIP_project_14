@@ -13,7 +13,7 @@ from PIL import Image, ImageTk
 import regression_core as core
 
 NOISE_TYPES = ["gaussian", "salt_pepper", "none"]
-DENOISE_METHODS = ["none", "median", "gaussian", "mean"]
+DENOISE_METHODS = ["none", "median", "gaussian", "mean"]  # edited on main
 PATCH_SIZES = ["3", "5", "7"]
 
 
